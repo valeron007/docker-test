@@ -1,0 +1,24 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Hello, Go!")
+	})
+
+	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Hello, valeron!")
+	})
+
+	// Запускаем сервер на порту 8080
+	fmt.Println("Starting server at port 8080")
+	err := http.ListenAndServe(":8000", nil)
+	if err != nil {
+		fmt.Println("Error starting the server:", err)
+	}
+
+}

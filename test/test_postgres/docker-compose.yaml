@@ -1,0 +1,31 @@
+services:
+  postgredb:
+    container_name: postgres
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - 5431:5432
+    volumes:
+      - ./postgres.conf:/etc/postgresql.conf
+      - ./data:/var/lib/postgresql/data
+    expose:
+      - 5442
+
+  pgadmin:
+    image: 'docker.io/dpage/pgadmin4:latest'
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "${PGADMIN_DEFAULT_EMAIL}"
+      PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD}"
+    ports:
+      - 5050:80
+    volumes:
+      - ./pgadmin-data:/var/lib/pgadmin/
+
+networks:
+  default:
+    external:
+      name: valeron_network

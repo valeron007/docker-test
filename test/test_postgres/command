@@ -1,0 +1,21 @@
+docker run  -p 5432:5432 --name container-postgresdb -e POSTGRES_PASSWORD=rfk,fcf -d postgres
+docker run --network=host  -p 5432:5432 --name container-postgresdb -e POSTGRES_PASSWORD=rfk,fcf -d postgres
+
+
+docker run --network=host -p 5050:80 -e "PGADMIN_DEFAULT_EMAIL=valeron@gmail.com" -e "PGADMIN_DEFAULT_PASSWORD=rfk,fcf" -d dpage/pgadmin4
+
+docker inspect fb6ec1e742ee -f "{{json .NetworkSettings.Networks }}"
+
+
+----network=host
+
+docker run  -p 5432:5432 --name container-postgresdb -e POSTGRES_PASSWORD=rfk,fcf -d postgres
+
+
+docker run -d postgres --network=host -e "DB_DBNAME=postgres" -e "DB_PORT=5432" -e "DB_USER=postgres" -e "DB_PASS=rfk,fcf" -e "DB_HOST=127.0.0.1"
+
+
+docker run -p 5050:80 -e "PGADMIN_DEFAULT_EMAIL=valeron@gmail.com" -e "PGADMIN_DEFAULT_PASSWORD=rfk,fcf" -d dpage/pgadmin4
+
+
+ net stop postgresql-x64-17
